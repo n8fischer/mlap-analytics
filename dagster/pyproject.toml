@@ -1,0 +1,31 @@
+[project]
+name = "mlap_pipeline"
+version = "0.1.0"
+description = "Dagster pipeline for the MLAP data platform"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "dagster>=1.9",
+  "dagster-webserver>=1.9",
+  "dagster-postgres>=0.25",
+  "requests>=2.32",
+  "clickhouse-connect>=0.7",
+  "psycopg[binary]>=3.2",
+  "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "ruff>=0.6",
+]
+
+[tool.dagster]
+module_name = "mlap_pipeline.definitions"
+code_location_name = "mlap_pipeline"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["mlap_pipeline*"]

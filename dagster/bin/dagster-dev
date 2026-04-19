@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Wrapper that boots `dagster dev` with the right environment.
+#   - sources .env (DAGSTER_HOME is intentionally omitted there)
+#   - exports DAGSTER_HOME as an absolute path (Dagster rejects relative)
+#   - makes sure .dagster_home/ exists
+
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if [[ -f .env ]]; then
+  set -a; source .env; set +a
+fi
+
+export DAGSTER_HOME="$(pwd)/.dagster_home"
+mkdir -p "$DAGSTER_HOME"
+
+exec uv run dagster dev "$@"

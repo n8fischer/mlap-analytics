@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: fct_ga4_daily
+    description: "Per-Organization daily GA4 fact — queried by Rails dashboards."
+    columns:
+      - name: organization_id
+        description: "Rails Organization ID. Every query from Rails MUST filter on this."
+        tests:
+          - not_null
+      - name: location_id
+        description: "Rails Location ID (resolves via ga4_property_location_mappings)."
+        tests:
+          - not_null
+      - name: session_date
+        tests:
+          - not_null

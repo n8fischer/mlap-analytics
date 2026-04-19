@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: raw_ga4
+    database: raw_ga4
+    description: "Airbyte-landed GA4 Data API tables."
+    tables:
+      - name: traffic_sources
+        description: "GA4 default `traffic_sources` stream — one row per date × sessionSource × sessionMedium × property."
+
+  - name: rails_mirror
+    database: rails_mirror
+    description: "Rails Postgres tables replicated by a Dagster asset."
+    tables:
+      - name: ga4_property_location_mappings
+        description: "Maps ga4_property_id → organization_id + location_id."

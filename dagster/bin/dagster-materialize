@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# One-off asset materialization with the right env. Usage:
+#   bin/dagster-materialize --select mirror_ga4_property_mappings
+#   bin/dagster-materialize --select '*raw_ga4_traffic_sources'
+
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if [[ -f .env ]]; then
+  set -a; source .env; set +a
+fi
+
+export DAGSTER_HOME="$(pwd)/.dagster_home"
+mkdir -p "$DAGSTER_HOME"
+
+exec uv run dagster asset materialize -m mlap_pipeline.definitions "$@"

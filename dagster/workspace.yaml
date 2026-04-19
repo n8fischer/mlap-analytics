@@ -1,0 +1,4 @@
+load_from:
+  - python_module:
+      module_name: mlap_pipeline.definitions
+      location_name: mlap_pipeline

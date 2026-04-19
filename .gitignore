@@ -1,0 +1,16 @@
+.env
+.env.local
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+dagster/.dagster_home/
+dagster/.venv/
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+airbyte/.env
+airbyte/volumes/
+
+# Python build artifacts
+*.egg-info/
